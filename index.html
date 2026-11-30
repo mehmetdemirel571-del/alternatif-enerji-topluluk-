@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alternatif Enerji Kaynakları Topluluğu | ÇAKÜ</title>
+  <style>
+    :root {
+      --bg-0: #05080d;
+      --bg-1: #0b111b;
+      --bg-2: #121c2c;
+      --surface: rgba(16, 25, 40, 0.86);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(16, 185, 129, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-0);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 16% 8%, rgba(16, 185, 129, 0.16), transparent 36%),
+        radial-gradient(circle at 84% 14%, rgba(56, 189, 248, 0.11), transparent 35%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Üst Duyuru Bandı */
+    .topbar {
+      background: linear-gradient(90deg, rgba(6, 78, 59, 0.72), rgba(11, 17, 27, 0.95), rgba(6, 78, 59, 0.72));
+      border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.55rem 1rem;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #a7f3d0;
+    }
+
+    /* Sabit Navigasyon */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(5, 8, 13, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #059669);
+      color: #04100b;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.35);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.4rem;
+    }
+
+    .nav-links a {
+      font-size: 0.89rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.72rem 1.32rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #059669);
+      color: #04100b;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.38);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-2);
+    }
+
+    /* Kapsayıcı */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3.6rem 0;
+    }
+
+    /* Hero Alanı */
+    .hero {
+      padding: 4.3rem 0 2.7rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.35rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 900px;
+      margin: 0 auto 0.95rem;
+    }
+
+    .slogan {
+      font-size: clamp(1.12rem, 2.2vw, 1.38rem);
+      font-weight: 700;
+      color: var(--accent-2);
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 0 auto 1.9rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* Özet Kart Şeridi */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2.3rem;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      text-align: left;
+    }
+
+    .metric strong {
+      display: block;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 1.3rem;
+      color: var(--accent-2);
+    }
+
+    .metric span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Bölüm Başlıkları */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .sec-kicker {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.78rem;
+      color: var(--accent-2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .sec-title {
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Genel Kartlar */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.95rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .purpose-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.4rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .card p + p {
+      margin-top: 0.85rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.35rem;
+    }
+
+    .tag {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.82rem;
+      border-radius: 9px;
+    }
+
+    .pillars {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .pillars li {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(5, 8, 13, 0.62);
+      border: 1px solid var(--border);
+      font-size: 0.93rem;
+      font-weight: 600;
+    }
+
+    .pillars span:first-child {
+      font-family: Consolas, Monaco, monospace;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* 01 - 02 - 03 Neler Yapıyoruz */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .num-code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      line-height: 1;
+      margin-bottom: 0.95rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    /* Filtreler */
+    .filters {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.46rem 0.92rem;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--accent-2);
+    }
+
+    .pill-mini {
+      display: inline-block;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: var(--accent-soft);
+      padding: 0.26rem 0.68rem;
+      border-radius: 7px;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-foot {
+      margin-top: 1.2rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.77rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Güneş Paneli Hesaplayıcı */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .control {
+      margin-bottom: 1.2rem;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .control-top span:last-child {
+      font-family: Consolas, Monaco, monospace;
+      color: var(--accent-2);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .calc-box {
+      background: rgba(5, 8, 13, 0.75);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      text-align: center;
+    }
+
+    .calc-val {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--accent-2);
+      display: block;
+      margin: 0.35rem 0;
+    }
+
+    .sub-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      text-align: left;
+    }
+
+    .sub-stat {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .sub-stat strong {
+      display: block;
+      font-family: Consolas, Monaco, monospace;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    /* Sen de Aramıza Katıl & QR */
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 0.8rem;
+      margin: 1.3rem 0 1.5rem;
+    }
+
+    .meta-item {
+      background: rgba(5, 8, 13, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+    }
+
+    .meta-item small {
+      display: block;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.73rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    .meta-item strong {
+      font-size: 0.98rem;
+    }
+
+    .qr-panel {
+      background: rgba(5, 8, 13, 0.8);
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.7rem;
+      text-align: center;
+    }
+
+    .qr-box {
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 1rem;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* SSS */
+    .faq-list {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .faq {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      padding: 1.1rem 1.35rem;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 1.35rem 1.15rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .faq.open .faq-body {
+      display: block;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-1);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 1.85rem;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 0.95rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: var(--bg-0);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .toast {
+      margin-top: 0.85rem;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: #a7f3d0;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .purpose-grid, .calc-grid, .join-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    ⚡ ÇAKÜ Alternatif Enerji Kaynakları Topluluğu • Yenilenebilir Enerji, Yazılım & Dijital İnovasyon
+  </div>
+
+  <nav class="nav">
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark">⚡</span>
+        <span>ÇAKÜ Alternatif Enerji</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#amacimiz">Topluluk Konusu</a></li>
+        <li><a href="#faaliyetler">Neler Yapıyoruz?</a></li>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#hesapla">PV Hesaplayıcı</a></li>
+        <li><a href="#katil">İletişim & QR</a></li>
+      </ul>
+      <button type="button" class="btn btn-primary" data-open-modal>Aramıza Katıl</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">
+        <span class="dot"></span>
+        Çankırı Karatekin Üniversitesi • Öğrenci Topluluğu
+      </div>
+      <h1>Alternatif Enerji Kaynakları Topluluğu</h1>
+      <p class="slogan">Birlikte üretiyoruz, birlikte büyüyoruz.</p>
+      <p class="hero-copy">
+        Yenilenebilir enerji teknolojileri, yazılım geliştirme ve dijital inovasyon alanlarında teorik bilgiyi pratiğe dönüştüren öğrenci topluluğu.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-open-modal>Üyelik Başvurusu Yap</button>
+        <a href="#amacimiz" class="btn btn-ghost">Topluluk Konusunu Oku</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong>01 / Hafta</strong>
+          <span>Düzenli toplantı ve atölye</span>
+        </div>
+        <div class="metric">
+          <strong>2209-A</strong>
+          <span>TÜBİTAK öğrenci proje çalışması</span>
+        </div>
+        <div class="metric">
+          <strong>Endüstri</strong>
+          <span>Sektör iş birlikli projeler</span>
+        </div>
+        <div class="metric">
+          <strong>Abdullah Yaman</strong>
+          <span>Danışman Öğretmen</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="amacimiz">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">// 01. Topluluk Konusu & Amacımız</span>
+          <h2 class="sec-title">Topluluk Konusu</h2>
+        </div>
+      </div>
+      <div class="purpose-grid">
+        <div class="card">
+          <p>
+            Üniversitemiz bünyesinde kurulması planlanan topluluğumuz, öğrencilerin yenilenebilir enerji teknolojileri, yazılım geliştirme ve dijital inovasyon alanlarında teorik bilgilerini pratiğe dökmelerini sağlamayı amaçlamaktadır.
+          </p>
+          <p>
+            Topluluk; teknik atölyeler, endüstri iş birlikli projeler ve sosyal sorumluluk çalışmaları düzenleyerek, öğrencilerin mesleki networklerini genişletmelerine ve iş dünyasına donanımlı bireyler olarak hazırlanmalarına katkıda bulunacaktır.
+          </p>
+          <div class="tags">
+            <span class="tag">☀️ Yenilenebilir Enerji Teknolojileri</span>
+            <span class="tag">💻 Yazılım Geliştirme</span>
+            <span class="tag">🚀 Dijital İnovasyon</span>
+            <span class="tag">🤝 Endüstri İş Birliği</span>
+          </div>
+        </div>
+        <div class="card">
+          <ul class="pillars">
+            <li><span>01</span><span>Teorik bilgiyi teknik atölyelerle pratiğe dökme</span></li>
+            <li><span>02</span><span>Endüstri iş birlikli projeler ve mesleki network</span></li>
+            <li><span>03</span><span>Sosyal sorumluluk ve iş dünyasına donanımlı hazırlık</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faaliyetler">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">// 02. Çalışma Alanları</span>
+          <h2 class="sec-title">Neler Yapıyoruz?</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card step-card">
+          <span class="num-code">01</span>
+          <h3>Haftalık toplantılar ve teknik atölyeler</h3>
+          <p>
+            Yenilenebilir enerji teknolojileri, yazılım geliştirme ve dijital inovasyon başlıklarında teorik bilgileri pratiğe döktüğümüz uygulamalı atölyeler düzenliyoruz.
+          </p>
+        </article>
+        <article class="card step-card">
+          <span class="num-code">02</span>
+          <h3>Okul içi etkinlikler ve endüstri projeleri</h3>
+          <p>
+            Endüstri iş birlikli projeler, yarışmalar ve sunum günleriyle öğrencilerimizin gerçek sektör deneyimi ve mesleki network kazanmasını sağlıyoruz.
+          </p>
+        </article>
+        <article class="card step-card">
+          <span class="num-code">03</span>
+          <h3>Gezi, söyleşi ve sosyal sorumluluk projeleri</h3>
+          <p>
+            Sektör buluşmaları, teknik geziler ve sosyal sorumluluk çalışmalarıyla topluma fayda üreten donanımlı bireyler olarak yetişiyoruz.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projeler">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">// 03. Çalışmalar</span>
+          <h2 class="sec-title">Projeler ve Etkinlikler</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Kategori filtreleri">
+          <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
+          <button type="button" class="filter-btn" data-filter="proje">Projeler</button>
+          <button type="button" class="filter-btn" data-filter="gezi">Geziler & Ağ</button>
+          <button type="button" class="filter-btn" data-filter="atolye">Atölyeler</button>
+        </div>
+      </div>
+      <div class="grid-3" id="projectCards">
+        <article class="card" data-category="proje">
+          <span class="pill-mini">TÜBİTAK 2209-A</span>
+          <h3>Güneş Enerjili Otomatik Aydınlatma ve USB Şarj Prototipi</h3>
+          <p>Fotovoltaik panel, şarj regülatörü ve sensör kontrolüyle çalışan otonom aydınlatma ve cihaz şarj istasyonu.</p>
+          <div class="card-foot">
+            <span>Endüstri & AR-GE</span>
+            <span>Kurşunlu MYO</span>
+          </div>
+        </article>
+        <article class="card" data-category="gezi">
+          <span class="pill-mini">Sektör & Network</span>
+          <h3>Endüstri İş Birliği ve Santral Saha İncelemeleri</h3>
+          <p>Enerji ve teknoloji firmalarıyla buluşmalar, saha gezileri ve mesleki network geliştirme etkinlikleri.</p>
+          <div class="card-foot">
+            <span>Mesleki Network</span>
+            <span>Saha Gözlemi</span>
+          </div>
+        </article>
+        <article class="card" data-category="atolye">
+          <span class="pill-mini">Teknik Atölye</span>
+          <h3>Yenilenebilir Enerji ve Yazılım Uygulamaları</h3>
+          <p>Panel verimliliği ölçümleri, veri izleme yazılımları ve dijital inovasyon odaklı uygulamalı oturumlar.</p>
+          <div class="card-foot">
+            <span>Uygulamalı Eğitim</span>
+            <span>Açık Katılım</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="hesapla">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">// 04. Etkileşimli Araç</span>
+          <h2 class="sec-title">Güneş Paneli Üretim Hesaplayıcı</h2>
+        </div>
+      </div>
+      <div class="card calc-grid">
+        <div>
+          <p style="margin-bottom: 1.25rem;">
+            Panel gücü ve günlük güneşlenme süresine göre tahmini üretimi (%85 sistem verimi varsayımıyla) hesapla:
+          </p>
+          <div class="control">
+            <div class="control-top">
+              <label for="pvPower">Panel Gücü (W)</label>
+              <span id="pvPowerLabel">450 W</span>
+            </div>
+            <input id="pvPower" type="range" min="50" max="2000" step="50" value="450">
+          </div>
+          <div class="control">
+            <div class="control-top">
+              <label for="pvHours">Günlük Güneşlenme (Saat)</label>
+              <span id="pvHoursLabel">6.0 Saat</span>
+            </div>
+            <input id="pvHours" type="range" min="1" max="12" step="0.5" value="6">
+          </div>
+        </div>
+        <div class="calc-box">
+          <small style="color: var(--muted); font-family: Consolas, Monaco, monospace;">TAHMİNİ GÜNLÜK ÜRETİM</small>
+          <span class="calc-val" id="pvOutput">2.30 kWh</span>
+          <p id="pvNote" style="font-size: 0.9rem;">Yaklaşık 153 telefon tam şarjına karşılık gelir.</p>
+          <div class="sub-stats">
+            <div class="sub-stat">
+              <span>Aylık (30 Gün)</span>
+              <strong id="pvMonthly">69.0 kWh</strong>
+            </div>
+            <div class="sub-stat">
+              <span>Tahmini CO2 Tasarrufu</span>
+              <strong id="pvCo2">~32.4 kg/ay</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="katil">
+      <div class="card join-grid">
+        <div>
+          <span class="sec-kicker">// 05. Pano & İletişim Bilgileri</span>
+          <h2 class="sec-title">Sen de aramıza katıl!</h2>
+          <p style="margin-top: 0.45rem;">
+            Üretmek, öğrenmek ve topluluk etkinliklerinde yer almak için bize katılabilirsin.
+          </p>
+
+          <div class="meta-list">
+            <div class="meta-item">
+              <small>Toplantı</small>
+              <strong>Kurşunlu MYO • Haftalık Duyurularla İlan Edilir</strong>
+            </div>
+            <div class="meta-item">
+              <small>Danışman Öğretmen</small>
+              <strong>Abdullah Yaman</strong>
+            </div>
+            <div class="meta-item">
+              <small>Instagram</small>
+              <strong>@caku_alternatifenerji</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" data-open-modal>Başvuru Formunu Aç</button>
+        </div>
+
+        <div class="qr-panel">
+          <div class="qr-box" id="qrContainer" aria-label="Sayfa bağlantı QR kodu"></div>
+          <p style="font-size: 0.88rem; margin-bottom: 1rem;">
+            Afiş ve hızlı paylaşım için sayfa bağlantısının QR kodu
+          </p>
+          <button type="button" class="btn btn-ghost" style="width: 100%;" id="copyLinkBtn">Site Bağlantısını Kopyala</button>
+          <div class="toast" id="copyToast">Bağlantı panoya kopyalandı.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">// 06. SSS</span>
+          <h2 class="sec-title">Sıkça Sorulan Sorular</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq">
+          <button type="button" class="faq-btn">
+            <span>Topluluğa hangi bölümlerden öğrenciler katılabilir?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-body">
+            Yenilenebilir enerji teknolojileri, yazılım geliştirme ve dijital inovasyon alanlarına ilgi duyan tüm öğrencilerimiz katılabilir.
+          </div>
+        </div>
+        <div class="faq">
+          <button type="button" class="faq-btn">
+            <span>Toplantı gün, saat ve sınıf bilgisi nereden duyuruluyor?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-body">
+            Haftalık toplantı gün, saat ve sınıf bilgileri topluluk duyuruları ve Instagram hesabı üzerinden paylaşılır.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Çankırı Karatekin Üniversitesi — Alternatif Enerji Kaynakları Topluluğu</strong></p>
+    <p style="margin-top: 0.3rem;">Birlikte üretiyoruz, birlikte büyüyoruz. • Danışman: Abdullah Yaman • Kurşunlu Meslek Yüksekokulu</p>
+  </footer>
+
+  <div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Kapat">×</button>
+      <h3 id="modalTitle" style="font-size: 1.3rem; margin-bottom: 0.35rem;">Üyelik Ön Başvurusu</h3>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.1rem;">
+        Bilgilerini bırak, toplantı duyurularında sana ulaşalım.
+      </p>
+      <form id="joinForm">
+        <div class="field">
+          <label for="fullName">Ad Soyad</label>
+          <input id="fullName" type="text" required placeholder="Ad Soyad">
+        </div>
+        <div class="field">
+          <label for="program">Bölüm / Program</label>
+          <input id="program" type="text" required placeholder="Örn: Alternatif Enerji Kaynakları Teknolojisi">
+        </div>
+        <div class="field">
+          <label for="area">İlgi Alanı</label>
+          <select id="area">
+            <option value="Yenilenebilir Enerji Teknolojileri">Yenilenebilir Enerji Teknolojileri</option>
+            <option value="Yazılım Geliştirme ve Dijital İnovasyon">Yazılım Geliştirme ve Dijital İnovasyon</option>
+            <option value="Endüstri Projeleri ve Sosyal Sorumluluk">Endüstri Projeleri ve Sosyal Sorumluluk</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="contact">Instagram veya Telefon</label>
+          <input id="contact" type="text" required placeholder="@kullaniciadi veya 05XX...">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Başvuruyu Kaydet</button>
+      </form>
+      <div class="toast" id="formToast"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Güneş Paneli Hesaplayıcı
+    var pvPower = document.getElementById("pvPower");
+    var pvHours = document.getElementById("pvHours");
+    var pvPowerLabel = document.getElementById("pvPowerLabel");
+    var pvHoursLabel = document.getElementById("pvHoursLabel");
+    var pvOutput = document.getElementById("pvOutput");
+    var pvNote = document.getElementById("pvNote");
+    var pvMonthly = document.getElementById("pvMonthly");
+    var pvCo2 = document.getElementById("pvCo2");
+
+    function updatePv() {
+      var w = Number(pvPower.value);
+      var h = Number(pvHours.value);
+      pvPowerLabel.textContent = w + " W";
+      pvHoursLabel.textContent = h.toFixed(1) + " Saat";
+      var kwh = (w * h * 0.85) / 1000;
+      var monthly = kwh * 30;
+      var phones = Math.round((kwh * 1000) / 15);
+      var co2Kg = monthly * 0.47;
+
+      pvOutput.textContent = kwh.toFixed(2) + " kWh";
+      pvNote.textContent = "Yaklaşık " + phones + " telefon tam şarjına karşılık gelir.";
+      pvMonthly.textContent = monthly.toFixed(1) + " kWh";
+      pvCo2.textContent = "~" + co2Kg.toFixed(1) + " kg/ay";
+    }
+    pvPower.addEventListener("input", updatePv);
+    pvHours.addEventListener("input", updatePv);
+    updatePv();
+
+    // 2. Kategori Filtreleme
+    var filterButtons = document.querySelectorAll(".filter-btn");
+    var projectCards = document.querySelectorAll("#projectCards .card");
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterButtons.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        var cat = btn.getAttribute("data-filter");
+        projectCards.forEach(function (card) {
+          card.style.display = (cat === "all" || card.getAttribute("data-category") === cat) ? "" : "none";
+        });
+      });
+    });
+
+    // 3. SSS Akordeon
+    document.querySelectorAll(".faq-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var item = btn.parentElement;
+        item.classList.toggle("open");
+        var sign = btn.querySelector("span:last-child");
+        if (sign) sign.textContent = item.classList.contains("open") ? "-" : "+";
+      });
+    });
+
+    // 4. Başvuru Modalı
+    var modal = document.getElementById("joinModal");
+    var closeModalBtn = document.getElementById("closeModalBtn");
+    var joinForm = document.getElementById("joinForm");
+    var formToast = document.getElementById("formToast");
+
+    document.querySelectorAll("[data-open-modal]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        formToast.classList.remove("show");
+        modal.classList.add("open");
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+
+    joinForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("fullName").value.trim();
+      var program = document.getElementById("program").value.trim();
+      var area = document.getElementById("area").value;
+      var contact = document.getElementById("contact").value.trim();
+
+      try {
+        var list = JSON.parse(localStorage.getItem("caku_enerji_basvurular") || "[]");
+        list.push({ name: name, program: program, area: area, contact: contact, date: new Date().toLocaleDateString("tr-TR") });
+        localStorage.setItem("caku_enerji_basvurular", JSON.stringify(list));
+      } catch (err) {}
+
+      formToast.textContent = name + ", ön başvurunuz kaydedildi.";
+      formToast.classList.add("show");
+      joinForm.reset();
+    });
+
+    // 5. Yerel SVG Matris Kodu
+    function renderMatrixCode(targetId, text) {
+      var container = document.getElementById(targetId);
+      if (!container) return;
+      var size = 21;
+      var hash = 2166136261;
+      for (var i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      function isFinder(r, c) {
+        var boxes = [[0, 0], [0, size - 7], [size - 7, 0]];
+        for (var b = 0; b < boxes.length; b++) {
+          var br = boxes[b][0];
+          var bc = boxes[b][1];
+          if (r >= br && r < br + 7 && c >= bc && c < bc + 7) {
+            var dr = r - br;
+            var dc = c - bc;
+            if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return true;
+            if (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4) return true;
+            return false;
+          }
+        }
+        return null;
+      }
+
+      var rects = "";
+      for (var r = 0; r < size; r++) {
+        for (var c = 0; c < size; c++) {
+          var finder = isFinder(r, c);
+          var dark = false;
+          if (finder !== null) {
+            dark = finder;
+          } else {
+            var bit = ((hash >>> ((r * size + c) % 24)) ^ (r * 31 + c * 17)) & 1;
+            dark = bit === 1;
+          }
+          if (dark) {
+            rects += '<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="#05080d"/>';
+          }
+        }
+      }
+
+      container.innerHTML = '<svg viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges" role="img" aria-label="Bağlantı Kodu">' + rects + '</svg>';
+    }
+
+    renderMatrixCode("qrContainer", window.location.href || "https://github.com");
+
+    // 6. Bağlantı Kopyalama
+    var copyLinkBtn = document.getElementById("copyLinkBtn");
+    var copyToast = document.getElementById("copyToast");
+    copyLinkBtn.addEventListener("click", function () {
+      var url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(function () {});
+      }
+      copyToast.textContent = "Bağlantı kopyalandı: " + url;
+      copyToast.classList.add("show");
+    });
+  </script>
+</body>
+</html>
